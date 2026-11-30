@@ -33,3 +33,35 @@ The test paths below were included in the full suite unless noted otherwise.
 | SC11 — Failure evidence | `tests/integration/test_cli_flows.py` for login retry; `test_booking.py` for excess quantity and inactive, foreign, and missing methods; `test_scheduling.py` for invalid and overlapping schedules; `test_booking_failures.py` for rollback; `tests/concurrency/test_last_seat.py` for contention. |
 | SC12 — Reproducible handover | [README](../README.md) and [contributions](contributions.md). Documented commands checked against Compose and package metadata; fresh installation is T28. Owner-supplied review references remain pending. |
 | SC13 — Presentation | [Demo script](demo-script.md) covers the required sequence; live contention verified above. Full group rehearsal and individual explanations are not claimed as complete. |
+
+## T28 — Fresh installation and artifact inventory
+
+Verified from a clean `git archive` of `b2c30af`, not the T27 working
+environment. Followed the README from a new `.venv` and `.env` on macOS
+arm64: Python 3.13.13, Docker Compose v5.5.1, MySQL 8.4.13, Connector
+26.10.0, pytest 9.2.0 and Ruff 0.17.5. Used a new Compose project and
+volumes with development/test ports 26206/26207. The live demo used a
+separate marked schema, project and port. Normal development settings and
+data were untouched.
+
+| Check | Observed result |
+|---|---|
+| `python -m pip install -e '.[dev]'` and `python -m pip check` | Pinned install succeeded; no broken requirements |
+| README Compose startup and `schema.sql` then `data.sql` imports | Both services healthy; both imports succeeded on the empty development target |
+| `python -m src.main` | Login prompt displayed; `0` exited cleanly. Role journeys covered by the suite below |
+| `python -m pytest tests/integration/test_queries.py tests/integration/test_demo.py -q` | 16 passed in 2.60 s |
+| `python -m pytest -q` | 304 passed in 43.27 s; no skips |
+| Ruff lint and format checks on `.` and on `src tests` | All passed |
+| `python -m pip wheel --no-deps --wheel-dir dist .` | Built `db_project-0.1.0-py3-none-any.whl` |
+| Documented `python -m src.demo_concurrency` walkthrough | Capacity/sold/history 10/9/9; receipt 309, one capacity rejection; final sold/history 10/10 |
+| `docker compose --profile test down` | Rehearsal services stopped with volumes preserved |
+| `git diff --check` | Passed |
+
+`git ls-files` confirmed that the repository archive includes the
+[three-page ER PDF](../ER_diagram.pdf), [conceptual](er-model-conceptual.drawio)
+and [logical diagram sources](er-model-source.drawio), `schema.sql`,
+`data.sql`, `queries.sql`, `src/`, `tests/`, `pyproject.toml`, `compose.yaml`,
+`.env.example`, the README, and the assumptions, fixture, query, demo and
+evidence guides. The PDF opened and the conceptual page rendered legibly.
+The repository archive is the delivery inventory; the wheel is only a
+packaging check.
