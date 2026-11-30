@@ -38,8 +38,12 @@ python -m src.main
 ```
 
 Import once into an **empty development schema**. The checked-in seed has
-fixed screening dates, so use the [rehearsal date procedure](docs/demo-script.md)
-if those screenings have passed. Local fixture credentials only:
+fixed screening dates. If those screenings have passed, run `demo_shift.sql`
+once, right after `data.sql` and before using the CLI, with the same
+`exec -T db` command as above. It moves seed dates forward to today without
+changing prices. **Never run it on the test schema.** To shift again, reload
+into a fresh schema. See the [demo script](docs/demo-script.md). Local fixture
+credentials only:
 
 | Role | Email | Password |
 |---|---|---|
