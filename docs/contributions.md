@@ -35,7 +35,7 @@ the accepted revision. Silence, generated names and automated checks are not sig
 | Deniz | Pending | — |
 | Bianca | Pending | — |
 
-Until this gate passes, contracts remain draft, T01 is IN REVIEW and dependent
+At T01, the proposed gate was: until it passes, contracts remain draft and dependent
 implementation tasks are not ready. Subsequent schema/contract changes require
 affected-owner agreement and updated tests/evidence.
 

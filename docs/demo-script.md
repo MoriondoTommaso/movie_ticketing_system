@@ -54,9 +54,13 @@ project and unused ports.
 Do not point it at valuable data, tunnel to a shared server, or run it alongside
 tests using the same database. No development connection is opened.
 
-From the repository root with dependencies installed:
+From the repository root with dependencies installed, confirm both ports are
+unused (or replace them with two distinct unused ports). The subshell keeps
+these settings from overriding your regular `.env` after the demo:
 
 ```sh
+(
+set -e
 set -a
 . ./.env.example
 set +a
@@ -70,11 +74,12 @@ CREATE TABLE IF NOT EXISTS last_seat_demo_marker (id INT PRIMARY KEY);
 SQL
 python -m src.demo_concurrency
 docker compose -p "$DEMO_PROJECT" --env-file .env.example --profile test down
+)
 ```
 
 Reusing a project name intentionally reuses its saved storage, even if you
-change ports. While the service is up, the command can be repeated; each run resets the
-fixture but preserves the marker table. Create that marker only in a dedicated,
+change ports. While the service is up, the command can be repeated; each run
+resets the fixture but preserves the marker table. Create that marker only in a dedicated,
 disposable demo schema. The command refuses unmarked databases, nonlocal or
 development-equivalent settings, and unexpected schema, account or grant scope.
 A nonzero exit means

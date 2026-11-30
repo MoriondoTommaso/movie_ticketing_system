@@ -12,6 +12,7 @@ demo used a different project and test schema instance.
 | `python -m ruff check .` / `python -m ruff format --check .` | Passed; 56 Python files already formatted |
 | `python -m pip check` / `python -m pip wheel --no-deps --wheel-dir <temporary directory> .` | No broken requirements; wheel built |
 | `git diff --check` | Passed |
+| Local Markdown file links in `README.md`, `docs/test-evidence.md`, `docs/contributions.md`, and `docs/demo-script.md` | Relative file targets exist; external links and heading fragments were not checked |
 | README schema and seed imports, then `python -m src.main` | Empty development schema loaded; module showed the login prompt and exited on `0` |
 | `python -m src.demo_concurrency` on a separately marked test schema | `10/9/9` initially; receipt 309 and one capacity rejection; sold/history `10/10` |
 
@@ -29,6 +30,6 @@ The test paths below were included in the full suite unless noted otherwise.
 | SC8 — Atomic booking | `tests/integration/test_booking.py` and `test_booking_failures.py`: committed multi-ticket booking, rollback, capacity, and post-failure lock release. |
 | SC9 — Last-seat race | `tests/concurrency/test_last_seat.py` and the live demo above: one winner, one rejection, sold and history reconcile at 10. |
 | SC10 — Accurate reports | `tests/integration/test_movie_revenue.py`, `test_theater_revenue.py`, and `test_occupancy.py`: captured totals and screening-grain weighted capacity. |
-| SC11 — Failure evidence | `tests/integration/test_cli_flows.py`, `test_booking_failures.py`, and `tests/concurrency/`: invalid inputs, rollback and transaction orderings. |
+| SC11 — Failure evidence | `tests/integration/test_cli_flows.py` for login retry; `test_booking.py` for excess quantity and inactive, foreign, and missing methods; `test_scheduling.py` for invalid and overlapping schedules; `test_booking_failures.py` for rollback; `tests/concurrency/test_last_seat.py` for contention. |
 | SC12 — Reproducible handover | [README](../README.md) and [contributions](contributions.md). Documented commands checked against Compose and package metadata; fresh installation is T28. Owner-supplied review references remain pending. |
 | SC13 — Presentation | [Demo script](demo-script.md) covers the required sequence; live contention verified above. Full group rehearsal and individual explanations are not claimed as complete. |
