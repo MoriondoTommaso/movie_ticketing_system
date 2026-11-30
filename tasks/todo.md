@@ -995,6 +995,11 @@ roles, Ruff, dependency check, wheel build and whitespace. Failed purchases
 leave all displayed views unchanged and an independent session reacquires
 the screening and payment locks. Checkpoint and CI before user merge.
 
+**PR #70 checkpoint:** Correctness and security found no blockers. The
+test follow-up checks each rejection and its persisted state independently,
+exercises EOF, and asserts empty stderr. Reverified: 5 focused and 295 full
+MySQL tests, Ruff, and whitespace. No production changes.
+
 ## T26 — Provide a repeatable two-connection demonstration
 - [ ] **TODO · M · Owner D · Reviewer A · Depends: T17 · SC9, SC13**
 

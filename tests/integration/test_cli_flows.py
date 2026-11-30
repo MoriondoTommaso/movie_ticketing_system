@@ -52,7 +52,9 @@ def cli(seeded_database, db_factory, monkeypatch, capsys):
         main.main()
         assert list(inputs) == []
         assert list(secrets) == []
-        return capsys.readouterr().out
+        captured = capsys.readouterr()
+        assert captured.err == ""
+        return captured.out
 
     return run
 
@@ -101,36 +103,27 @@ def test_purchase_reconciles_all_cli_views(cli, db_factory):
     assert after[3].count("Purchase 309 (") == 1
     assert "total EUR 28.80 | Payment ****0201" in after[3]
 
-    output = cli(
-        "client",
-        "3",
-        "107",
-        "0",
-        "201",
-        "3",
-        "107",
-        "26",
-        "201",
-        "3",
-        "107",
-        "1",
-        "203",
-        "1",
-        "3",
-        "203",
-        "3",
-        "201",
-        "0",
-        "3",
-        "107",
-        "1",
-        "201",
-        "0",
-    )
-    assert "Ticket quantity must be a positive integer." in output
-    assert "Not enough seats available." in output
-    assert output.count("Invalid payment method") == 3
-    assert "Payment method is inactive." in output
+    def stored_booking():
+        with db_factory() as conn, conn.cursor() as cursor:
+            cursor.execute("SELECT sold_tickets FROM screenings WHERE screening_id=107")
+            counter = cursor.fetchone()
+            cursor.execute("SELECT * FROM purchases ORDER BY purchase_id")
+            return counter, cursor.fetchall()
+
+    persisted = stored_booking()
+
+    def reject(quantity, method, message):
+        output = cli("client", "3", "107", quantity, method, "0")
+        assert output.splitlines() == ["Client menu", message, "Goodbye."]
+        assert stored_booking() == persisted
+
+    reject("0", "201", "Ticket quantity must be a positive integer.")
+    reject("26", "201", "Not enough seats available.")
+    reject("1", "203", "Invalid payment method")
+    reject("1", "202", "Invalid payment method")
+    assert "Invalid payment method" in cli("client", "1", "3", "203", "0", "0")
+    assert "Payment method is inactive." in cli("client", "1", "3", "201", "0", "0")
+    reject("1", "201", "Invalid payment method")
     assert views() == after
     with db_factory() as conn, conn.cursor() as cursor:
         cursor.execute(
@@ -188,7 +181,6 @@ def test_client_login_retry_payment_management_and_eof(cli):
         "0000000000000999",
         "Fixture address",
         "1",
-        "0",
         passwords=["incorrect", "DemoClient-2026!"],
     )
     assert "Invalid email or password. Try again." in output
