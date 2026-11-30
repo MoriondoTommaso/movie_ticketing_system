@@ -996,7 +996,7 @@ leave all displayed views unchanged and an independent session reacquires
 the screening and payment locks. Checkpoint and CI before user merge.
 
 ## T26 — Provide a repeatable two-connection demonstration
-- [ ] **TODO · M · Owner D · Reviewer A · Depends: T17 · SC9, SC13**
+- [ ] **IN REVIEW · M · Owner D · Reviewer A · Depends: T17 · SC9, SC13**
 
 **Files:** `src/demo_concurrency.py`, `docs/demo-script.md`, `tests/integration/test_demo.py`.
 
@@ -1006,6 +1006,11 @@ the screening and payment locks. Checkpoint and CI before user merge.
 - [ ] Script explains lock acquisition/current reads/rollback and provides the full ER → setup/data → SQL → client/admin → booking → contention → analytics presentation order.
 
 **Verification:** `python -m pytest tests/integration/test_demo.py -q`; `python -m src.demo_concurrency`; manual reviewer walkthrough of the output and explanation. The demo module/command is introduced by this task, not assumed to exist earlier.
+
+**T26 evidence:** T17 merged at `9912313`. RED: missing demo module. GREEN:
+2 focused and 297 full MySQL tests; live command reconciled one purchase
+and one capacity rejection. Ruff, dependency check, wheel and diff passed.
+Implementation: `27f3e67`. Checkpoint and CI before user merge.
 
 ## T27 — Assemble reproducible handover documentation
 - [ ] **TODO · M · Owner E + all contributions · Reviewer C · Depends: T24–T26 · SC11–SC13**
