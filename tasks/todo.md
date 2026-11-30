@@ -977,7 +977,7 @@ build, and whitespace passed. No application code changes. Implementation:
 **Acceptance/verification:** `python -m pytest -q`, plan Ruff commands, `git diff --check`; inspect evidence for both payment lock orderings, conflicting schedule creation and all five SQL statements. Any service/schema changes trigger affected-owner contract review.
 
 ## T25 — Verify every required CLI journey end to end
-- [ ] **TODO · M · Owner B/C/D coordinated · Reviewer E · Depends: T10, T14, T17, T18, T21–T24 · SC4–SC8, SC10–SC11**
+- [ ] **IN REVIEW · M · Owner B/C/D coordinated · Reviewer E · Depends: T10, T14, T17, T18, T21–T24 · SC4–SC8, SC10–SC11**
 
 **Files:** `tests/integration/test_cli_flows.py`, `src/main.py`, `src/client.py`, `src/admin.py` (adapters only).
 
@@ -987,6 +987,13 @@ build, and whitespace passed. No application code changes. Implementation:
 - [ ] One purchase changes history, search availability, admin capacity and all relevant reports consistently; failed purchases change none. Include booking after deactivation rejection and retained history.
 
 **Verification:** `python -m pytest tests/integration/test_cli_flows.py -q`; manual `python -m src.main` walkthrough for both roles with malformed input, EOF and recovery. Split newly discovered service defects into bounded follow-ups rather than expanding this adapter task.
+
+**T25 evidence:** `0289117` (tests only). RED control: disabling history
+dispatch removed the expected purchased screening from CLI output. GREEN:
+5 focused and 295 full MySQL tests, live terminal recovery and EOF for both
+roles, Ruff, dependency check, wheel build and whitespace. Failed purchases
+leave all displayed views unchanged and an independent session reacquires
+the screening and payment locks. Checkpoint and CI before user merge.
 
 ## T26 — Provide a repeatable two-connection demonstration
 - [ ] **TODO · M · Owner D · Reviewer A · Depends: T17 · SC9, SC13**
