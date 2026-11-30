@@ -65,3 +65,10 @@ and [logical diagram sources](er-model-source.drawio), `schema.sql`,
 evidence guides. The PDF opened and the conceptual page rendered legibly.
 The repository archive is the delivery inventory; the wheel is only a
 packaging check.
+
+## T29 — Submission administration
+
+Checked the documented submission target against SPEC §12: **23 November
+2026**. The actual submission date is unverified. See the
+[submission record](contributions.md#t29-submission-record) for the scope
+exception. This documentation-only task changes no executable behavior.
