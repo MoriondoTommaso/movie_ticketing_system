@@ -21,7 +21,7 @@ T01 and T02 are DONE; other tasks/checkpoints retain their listed states. Depend
 **Files:** `docs/contracts.md`, `docs/assumptions.md`, `docs/fixtures.md`, `docs/contributions.md`.
 
 **Acceptance:**
-- [ ] Draft contracts using the completed 14 November design interview (SPEC §12). Record approved policies, Europe/Rome timezone, synthetic card-format limits, email normalization, table/column/type/key proposals, cardinalities, and each invariant's database/service enforcement location. Record named owners and confirmed 23 November 2026 submission date.
+- [ ] Draft contracts using the completed 14 November design interview (SPEC §12). Record approved policies, Europe/Rome timezone, synthetic card-format limits, email normalization, table/column/type/key proposals, cardinalities, and each invariant's database/service enforcement location. Record named owners and confirmed 6 December 2026 submission date.
 - [ ] Freeze operation names, arguments/results/errors, authenticated-principal trust boundary, connection lifecycle, transaction-compatible payment/screening helpers, clock injection, no-prompt service boundary, and screening→payment lock order with all consumers.
 - [ ] Specify fixture IDs, hand-calculable report cases, role/ownership cases, capacity-10/sold-9 history, repeatable demo dates, and the field/parameter contracts for Q1–Q5; all five lanes review.
 
@@ -471,7 +471,7 @@ appears. Merge still requires green CI on the final head and repository approval
 
 **Acceptance:**
 - [x] `python -m src.main` asks for email/password, routes using the authenticated principal, and supports exit/EOF; invalid login/input/database errors return understandable outcomes without tracebacks or open resources.
-- [x] Establish thin client/admin adapter entry points for incremental feature handlers; unavailable functions are not presented as working. Preserve the root greeting scaffold and document the canonical module entry point in the later README.
+- [x] Establish thin client/admin adapter entry points for incremental feature handlers; unavailable functions are not presented as working. Document the canonical module entry point in the later README; the unused root greeting scaffold has since been removed.
 
 **Verification:** `python -m pytest tests/unit/test_cli_auth.py -q` covering client/admin dispatch, invalid credentials, exit and EOF using service fakes; real auth is verified by T07. Seeded live CLI login is a C03 integration obligation, not a prerequisite for completing T08.
 
@@ -1068,7 +1068,7 @@ inventory passed. Verification only; no runtime behavior or tests changed.
 **Files:** `docs/test-evidence.md`, `docs/contributions.md`.
 
 **Acceptance:**
-- [ ] Ensure submission documents use named ownership from `assignments.md`, reviewed contributions and the confirmed 23 November 2026 submission date.
+- [ ] Ensure submission documents use named ownership from `assignments.md`, reviewed contributions and the confirmed 6 December 2026 submission date.
 - [ ] Each student confirms their contribution record.
 
 **Verification:** `git diff --check`; manual review of submission details and the contribution record with all five students.

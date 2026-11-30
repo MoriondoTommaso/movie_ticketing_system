@@ -7,7 +7,7 @@
 > and file reservations. It replaces the intermediate sequential B01–B09 policy.
 
 **Status:** Approved; current execution authority is in `tasks/`.
-**Submission target:** 23 November 2026, confirmed.
+**Submission target:** 6 December 2026, confirmed.
 **Approach:** Short shared design checkpoint, then five parallel feature workstreams with incremental integration. Detailed implementation tasks are deferred to `/breakdown` after approval.
 
 ## 1. Parallelization strategy

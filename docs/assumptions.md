@@ -1,8 +1,8 @@
 # T01 — Assumptions and enforcement register
 
-Revision: T01-r1, 14 November 2026. Status: proposed contracts, awaiting all-lane
-review. Approved interview policies below are not reopened by this draft.
-Submission: **23 November 2026**. Required delivery is CLI; Flask remains deferred.
+Revision: T01-r1, 14 November 2026. Status: final. These are the assumptions
+the delivered system implements, including the approved interview policies below.
+Submission: **6 December 2026**. Required delivery is CLI; Flask remains deferred.
 
 ## Approved policies
 

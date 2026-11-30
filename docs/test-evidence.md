@@ -68,7 +68,7 @@ packaging check.
 
 ## T29 — Submission administration
 
-Checked the documented submission target against SPEC §12: **23 November
+Checked the documented submission target against SPEC §12: **6 December
 2026**. The actual submission date is unverified. See the
 [submission record](contributions.md#t29-submission-record) for the scope
 exception. This documentation-only task changes no executable behavior.
