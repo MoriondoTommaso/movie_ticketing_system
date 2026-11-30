@@ -1046,7 +1046,7 @@ installation remains T28. Checkpoint and CI before user merge.
 **Acceptance/verification:** Review complete test output recorded by T27 (repeat only after changes), all ten menu paths, query parity, three reports and all race/rollback evidence. Every implemented SC must link to evidence; remaining fresh-install, clarification and rehearsal work is isolated to T28–T30. No optional web work begins.
 
 ## T28 — Verify a fresh installation and artifact inventory
-- [ ] **TODO · M · Owner A · Reviewer B · Depends: T27, C09 · SC1–SC3, SC11–SC13**
+- [ ] **IN REVIEW · M · Owner A · Reviewer B · Depends: T27, C09 · SC1–SC3, SC11–SC13**
 
 **Files:** `docs/test-evidence.md` (delivery/rehearsal record only).
 
@@ -1056,6 +1056,11 @@ installation remains T28. Checkpoint and CI before user merge.
 - [ ] Any defect becomes a new bounded TODO with focused retest; do not hide implementation repairs inside this verification-only task.
 
 **Verification:** README fresh setup and schema/data commands; `python -m pip check`; `python -m pytest -q`; both plan Ruff commands; `python -m src.main`; `python -m src.demo_concurrency`; `git diff --check`; `git ls-files` plus final artifact inventory/manual PDF opening.
+
+**T28 evidence:** `bf8dcab` records the fresh installation from `b2c30af`:
+16 focused tests and 304 full-suite tests passed with no skips. Clean SQL
+imports, CLI startup/exit, live contention, packaging, Ruff and artifact
+inventory passed. Verification only; no runtime behavior or tests changed.
 
 ## T29 — Close submission administration
 - [ ] **TODO · S · Owner B + E · Reviewer A · Depends: T01, T08, T27 · SC12**
