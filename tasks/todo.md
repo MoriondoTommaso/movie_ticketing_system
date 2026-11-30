@@ -1063,7 +1063,7 @@ imports, CLI startup/exit, live contention, packaging, Ruff and artifact
 inventory passed. Verification only; no runtime behavior or tests changed.
 
 ## T29 — Close submission administration
-- [ ] **TODO · S · Owner B + E · Reviewer A · Depends: T01, T08, T27 · SC12**
+- [ ] **IN REVIEW · S · Owner B + E · Reviewer A · Depends: T01, T08, T27 · SC12**
 
 **Files:** `docs/test-evidence.md`, `docs/contributions.md`.
 
@@ -1072,6 +1072,11 @@ inventory passed. Verification only; no runtime behavior or tests changed.
 - [ ] Each student confirms their contribution record.
 
 **Verification:** `git diff --check`; manual review of submission details and the contribution record with all five students.
+
+**T29 evidence:** `bb370bd` records the submission target confirmed in
+SPEC §12 and distinguishes it from the unverified actual submission date.
+Individual ownership and contribution confirmation were excluded at the
+user's direction. `git diff --check` passed; no runtime changes.
 
 ## T30 — Rehearse the full-team presentation
 - [ ] **TODO · S · Owner all, E coordinates · Reviewer A · Depends: T26, T27 · SC13**
