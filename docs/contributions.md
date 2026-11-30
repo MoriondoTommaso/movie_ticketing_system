@@ -64,3 +64,10 @@ For each pending entry, the owner should provide a commit, PR, or artifact for
 their work and a review link or dated review note identifying what they
 checked. See [demo-script.md](demo-script.md) for proposed cross-lane rehearsal
 topics. Those topics are not evidence of a completed review or rehearsal.
+
+## T29 submission record
+
+The confirmed submission target was **23 November 2026** (SPEC §12).
+The actual submission date is not recorded. Individual ownership and
+contribution confirmation were excluded from the T29 closeout at the user's
+direction; this record does not attest to individual contributions.
