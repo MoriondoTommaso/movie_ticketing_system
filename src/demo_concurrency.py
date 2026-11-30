@@ -57,9 +57,13 @@ def _reset(cursor, settings):
         (settings.name,),
     )
     tables = cursor.fetchall()
+    if ("last_seat_demo_marker",) not in tables:
+        raise ValidationError("Missing disposable demo marker")
     cursor.execute("SET FOREIGN_KEY_CHECKS=0")
     try:
         for (table,) in tables:
+            if table == "last_seat_demo_marker":
+                continue
             quoted = table.replace("`", "``")
             cursor.execute(f"DROP TABLE `{settings.name}`.`{quoted}`")
     finally:
@@ -142,20 +146,23 @@ def _race(session, cursor):
     finally:
         release.set()
         forced = []
+        deadline = monotonic() + 7
         for worker, ids in workers:
-            worker.join(7)
+            worker.join(max(0, deadline - monotonic()))
             if worker.is_alive():
                 try:
                     if ids:
-                        cursor.execute("KILL CONNECTION %s", (ids[0],))
+                        with session() as cleanup, cleanup.cursor() as killer:
+                            killer.execute("KILL CONNECTION %s", (ids[0],))
                 except Error as exc:
                     if exc.errno != errorcode.ER_NO_SUCH_THREAD:
                         forced.append("session termination failed")
-                finally:
-                    worker.join(6)
-                forced.append(
-                    "worker still running" if worker.is_alive() else "worker timed out"
-                )
+                forced.append("worker timed out")
+        deadline = monotonic() + 6
+        for worker, _ in workers:
+            worker.join(max(0, deadline - monotonic()))
+            if worker.is_alive():
+                forced.append("worker still running")
         if forced:
             raise RuntimeError(", ".join(forced))
     receipt = winner.result()
@@ -171,7 +178,7 @@ def main():
         settings = _test_target()
 
         def session():
-            return connect(
+            conn = connect(
                 host=settings.host,
                 port=settings.port,
                 database=settings.name,
@@ -179,9 +186,17 @@ def main():
                 password=settings.password,
                 autocommit=True,
                 connection_timeout=3,
-                read_timeout=5,
+                read_timeout=8,
                 write_timeout=5,
             )
+            try:
+                with conn.cursor() as cursor:
+                    cursor.execute("SET SESSION innodb_lock_wait_timeout = 5")
+                    cursor.execute("SET SESSION lock_wait_timeout = 5")
+                return conn
+            except BaseException:
+                conn.close()
+                raise
 
         with session() as conn, conn.cursor() as cursor:
             lock_name = sha256(f"demo:{settings.name.casefold()}".encode()).hexdigest()

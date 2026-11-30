@@ -1012,6 +1012,14 @@ the screening and payment locks. Checkpoint and CI before user merge.
 and one capacity rejection. Ruff, dependency check, wheel and diff passed.
 Implementation: `27f3e67`. Checkpoint and CI before user merge.
 
+**PR #71 follow-up:** The guard test now reads `.env` through the settings
+loader. Reset requires a disposable-schema marker; connected identity and
+grant refusal are tested before DDL. A live broader-grant refusal preserved a
+sentinel row. Observer failure exits nonzero, releases workers, and permits
+a rerun. Forced cleanup uses a fresh session and both server lock waits are
+bounded. GREEN: 9 focused and 304 full MySQL tests; Ruff and diff checks passed.
+Re-review and CI pending.
+
 ## T27 — Assemble reproducible handover documentation
 - [ ] **TODO · M · Owner E + all contributions · Reviewer C · Depends: T24–T26 · SC11–SC13**
 

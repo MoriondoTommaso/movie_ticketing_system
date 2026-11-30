@@ -33,13 +33,19 @@ set -a
 set +a
 export DB_PORT=26006 TEST_DB_PORT=26007
 docker compose -p cinema-demo --env-file .env.example --profile test up -d --wait test-db
+docker compose -p cinema-demo --env-file .env.example exec -T test-db \
+  sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"' <<'SQL'
+CREATE TABLE IF NOT EXISTS last_seat_demo_marker (id INT PRIMARY KEY);
+SQL
 python -m src.demo_concurrency
 docker compose -p cinema-demo --env-file .env.example --profile test down
 ```
 
 While the service is up, the command can be repeated; each run resets the
-fixture. It refuses nonlocal or development-equivalent settings and checks the
-connected schema, account and grant scope before reset. A nonzero exit means
+fixture but preserves the marker table. Create that marker only in a dedicated,
+disposable demo schema. The command refuses unmarked databases, nonlocal or
+development-equivalent settings, and unexpected schema, account or grant scope.
+A nonzero exit means
 the invariant or demo setup failed.
 
 Expected output:
