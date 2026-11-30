@@ -1,0 +1,59 @@
+# Presentation walkthrough
+
+1. **ER:** Show the movie, theater, screening, client, payment method and
+   purchase relationships. Explain the screening's sold counter and why
+   purchases retain the original method and captured amounts.
+2. **Setup and data:** Start isolated MySQL services. Load `schema.sql` then
+   `data.sql` into an empty development schema for the ordinary CLI walkthrough.
+   Use only the synthetic accounts documented in [fixtures.md](fixtures.md).
+3. **SQL:** Run Q1–Q5 with the bindings in [queries.md](queries.md). Explain
+   the search filters, scoped history, captured revenue and screening-grain
+   occupancy denominator.
+4. **Roles:** Run `python -m src.main`. As client, search and manage synthetic
+   payment methods. As admin, create a screening and view schedule and capacity.
+5. **Booking:** Buy multiple tickets, verify the receipt and history, and
+   check that advisory capacity decreases by the purchased quantity.
+6. **Contention:** Run the isolated command below and explain its observed
+   ordering and committed result.
+7. **Analytics:** Show movie revenue, theater revenue and weighted occupancy.
+   Reconcile the CLI purchase against the reports in the development database.
+
+## Run the last-seat demo
+
+**This command drops all base tables in the configured test schema and reloads
+the synthetic fixtures.** Use a disposable Compose project and unused ports.
+Do not point it at valuable data, tunnel to a shared server, or run it alongside
+tests using the same database. No development connection is opened.
+
+From the repository root with dependencies installed:
+
+```sh
+set -a
+. ./.env.example
+set +a
+export DB_PORT=26006 TEST_DB_PORT=26007
+docker compose -p cinema-demo --env-file .env.example --profile test up -d --wait test-db
+python -m src.demo_concurrency
+docker compose -p cinema-demo --env-file .env.example --profile test down
+```
+
+While the service is up, the command can be repeated; each run resets the
+fixture. It refuses nonlocal or development-equivalent settings and checks the
+connected schema, account and grant scope before reset. A nonzero exit means
+the invariant or demo setup failed.
+
+Expected output:
+
+```text
+Capacity 10, sold 9, history 9
+One purchase, one capacity rejection (receipt 309)
+Final sold 10, history 10
+```
+
+The first client pauses after its locking read of the screening. An observer
+sees the second session execute the locking query, then releases the first
+client; this observes overlapping statements, not a measured InnoDB wait edge.
+Booking locks the screening before the payment method, writes the purchase and
+counter together, and commits. The second client's current read then sees 10
+sold, rejects capacity, and rolls back without inserting a purchase. The
+observer verifies the two original purchases and exactly one new purchase.
