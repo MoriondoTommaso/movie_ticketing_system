@@ -35,7 +35,7 @@ the accepted revision. Silence, generated names and automated checks are not sig
 | Deniz | Pending | — |
 | Bianca | Pending | — |
 
-Until this gate passes, contracts remain draft, T01 is IN REVIEW and dependent
+At T01, the proposed gate was: until it passes, contracts remain draft and dependent
 implementation tasks are not ready. Subsequent schema/contract changes require
 affected-owner agreement and updated tests/evidence.
 
@@ -45,3 +45,22 @@ T01 uses documentation review and whitespace/consistency checks, not application
 TDD: no executable behavior is changed. Build/lint/type tooling belongs to T02.
 The PR/ledger records commands and actual results; live MySQL and future feature
 tests are not claimed by this task.
+
+## Handover evidence (T27)
+
+Assignments above describe responsibilities, not verified authorship or
+attendance. The repository records the following attributable references;
+a commit or PR record does not establish who performed unrecorded work.
+
+| Member | Recorded work | Cross-review evidence |
+|---|---|---|
+| Tommaso | Schema and lifecycle delivery, [PR #47](https://github.com/MoriondoTommaso/movie_ticketing_system/pull/47) | Pending owner reference |
+| Eleonora | Final conceptual ER diagram, [PR #50](https://github.com/MoriondoTommaso/movie_ticketing_system/pull/50) | Pending owner reference |
+| Alessandro | Identity/payment assignment; completed-work reference pending | Pending owner reference |
+| Deniz | Analytics/query assignment; completed-work reference pending | Pending owner reference |
+| Bianca | Pricing/documentation assignment; completed-work reference pending | Pending owner reference |
+
+For each pending entry, the owner should provide a commit, PR, or artifact for
+their work and a review link or dated review note identifying what they
+checked. See [demo-script.md](demo-script.md) for proposed cross-lane rehearsal
+topics. Those topics are not evidence of a completed review or rehearsal.
