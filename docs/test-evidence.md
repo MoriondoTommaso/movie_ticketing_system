@@ -1,0 +1,34 @@
+# Handover verification evidence
+
+T27 rehearsal on application baseline `bc0d886`: Python 3.13.13,
+MySQL 8.4.13 (pinned Compose image), Compose v5.5.1, Ruff 0.17.5.
+The pytest run used its own Compose project and ports; the live contention
+demo used a different project and test schema instance.
+
+| Command or observation | Result |
+|---|---|
+| `python -m pytest tests/integration/test_queries.py tests/integration/test_demo.py -q` | 16 passed; executes the bound SQL artifact and verifies the demo |
+| `python -m pytest -q` | 304 passed in 42.83 seconds |
+| `python -m ruff check .` / `python -m ruff format --check .` | Passed; 56 Python files already formatted |
+| `python -m pip check` / `python -m pip wheel --no-deps --wheel-dir <temporary directory> .` | No broken requirements; wheel built |
+| `git diff --check` | Passed |
+| README schema and seed imports, then `python -m src.main` | Empty development schema loaded; module showed the login prompt and exited on `0` |
+| `python -m src.demo_concurrency` on a separately marked test schema | `10/9/9` initially; receipt 309 and one capacity rejection; sold/history `10/10` |
+
+The test paths below were included in the full suite unless noted otherwise.
+
+| Criterion | Evidence |
+|---|---|
+| SC1 — ER and assumptions | [ER PDF](../ER_diagram.pdf), [assumptions](assumptions.md), T04 artifact PRs #47 and #50. This is artifact evidence, not automated coverage of the diagram. |
+| SC2 — Schema and fixtures | `tests/integration/test_schema.py` and `test_seed.py`; clean development imports observed above. |
+| SC3 — Five SQL queries | `tests/integration/test_queries.py`: actual Q1–Q5 with connector bindings, ordered service parity and fixture totals. |
+| SC4 — Login and role checks | `tests/integration/test_auth.py` and `test_cli_flows.py`: stored-role login, credential retry and administrator denial. |
+| SC5 — Combined search | `tests/integration/test_search.py` and `tests/unit/test_pricing.py`: filters, screening details, availability and price rules. |
+| SC6 — Client journeys | `tests/integration/test_cli_flows.py`, `test_payments.py`, and `test_history.py`: menu journeys, method ownership and retained history. |
+| SC7 — Administrator journeys | `tests/integration/test_cli_flows.py`, `test_scheduling.py`, and `test_schedule_views.py`: schedule validation, overlap rejection, views and reports. |
+| SC8 — Atomic booking | `tests/integration/test_booking.py` and `test_booking_failures.py`: committed multi-ticket booking, rollback, capacity, and post-failure lock release. |
+| SC9 — Last-seat race | `tests/concurrency/test_last_seat.py` and the live demo above: one winner, one rejection, sold and history reconcile at 10. |
+| SC10 — Accurate reports | `tests/integration/test_movie_revenue.py`, `test_theater_revenue.py`, and `test_occupancy.py`: captured totals and screening-grain weighted capacity. |
+| SC11 — Failure evidence | `tests/integration/test_cli_flows.py`, `test_booking_failures.py`, and `tests/concurrency/`: invalid inputs, rollback and transaction orderings. |
+| SC12 — Reproducible handover | [README](../README.md) and [contributions](contributions.md). Documented commands checked against Compose and package metadata; fresh installation is T28. Owner-supplied review references remain pending. |
+| SC13 — Presentation | [Demo script](demo-script.md) covers the required sequence; live contention verified above. Full group rehearsal and individual explanations are not claimed as complete. |

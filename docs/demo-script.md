@@ -20,8 +20,37 @@
 
 ## Run the last-seat demo
 
-**This command drops all base tables in the configured test schema and reloads
-the synthetic fixtures.** Use a disposable Compose project and unused ports.
+### Prepare dates for a live CLI rehearsal
+
+The checked-in seed is anchored to `2026-11-23`; automated checks and the
+last-seat command deliberately keep that date. For `python -m src.main`,
+choose an anchor `D` on or after today's date in Europe/Rome, and prepare a
+separate seed file for an empty rehearsal development schema. Apply the
+one-pass mapping in [fixtures.md](fixtures.md#loading-and-repeating-the-demo):
+shift recent releases and purchase dates to `D`, old releases to three
+calendar years before `D`, and screenings to `D+1` through `D+5`. Preserve
+IDs, times, quantities and amounts; record `D` in the copy. In the README
+load command, use the rehearsal copy instead of `data.sql`. Don't change
+the checked-in seed or reuse an existing schema.
+
+### Proposed explanation assignments
+
+Each member should rehearse one topic outside their primary responsibility
+and confirm their assignment before the presentation:
+
+| Member | Cross-lane explanation |
+|---|---|
+| Tommaso | Weighted occupancy and the screening-grain denominator |
+| Eleonora | Captured prices and the anniversary discount boundary |
+| Alessandro | Screening overlap and the theater-lock/current-read sequence |
+| Deniz | Payment ownership and deactivation versus booking |
+| Bianca | Last-seat transaction ordering and reconciliation |
+
+### Isolated contention command
+
+**This command drops all base tables except the demo marker in the configured
+test schema and reloads the synthetic fixtures.** Use a disposable Compose
+project and unused ports.
 Do not point it at valuable data, tunnel to a shared server, or run it alongside
 tests using the same database. No development connection is opened.
 

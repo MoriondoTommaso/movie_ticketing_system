@@ -13,8 +13,68 @@ purchases, screening management, and SQL reports.
 - [Task ledger](tasks/todo.md)
 - [GitHub issues](tasks/github-issues.md)
 
-The CLI is still a scaffold. The Python environment, database connection
-lifecycle, and regression tests are implemented; T27 completes the handover guide.
+## Local setup and run
+
+From the repository root, use Python 3.13 and Docker Compose:
+
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[dev]'
+test -f .env || cp .env.example .env
+```
+
+Choose a unique `COMPOSE_PROJECT_NAME` and distinct unused `DB_PORT` and
+`TEST_DB_PORT` in `.env`. Run all commands from this checkout with the same
+settings; exported variables override `.env`. Use a fresh project and volumes
+for rehearsal, not a shared test database. Credential changes do not migrate
+existing volumes.
+
+```sh
+docker compose --profile test up -d --wait --wait-timeout 180 db test-db
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"' < schema.sql
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"' < data.sql
+python -m src.main
+```
+
+Import once into an **empty development schema**. The checked-in seed has
+fixed screening dates, so use the [rehearsal date procedure](docs/demo-script.md)
+if those screenings have passed. Local fixture credentials only:
+
+| Role | Email | Password |
+|---|---|---|
+| Client | `client11@example.test` | `DemoClient-2026!` |
+| Admin | `admin@example.test` | `DemoAdmin-2026!` |
+
+## SQL, transactions, and verification
+
+[Assumptions](docs/assumptions.md) and the [ER diagram](ER_diagram.pdf)
+describe the model. Run individual Q1–Q5 statements with MySQL Connector
+bindings as described in the [query guide](docs/queries.md), not by importing
+`queries.sql` into the shell.
+
+Under `REPEATABLE READ`, booking takes a current locking read of the
+screening, then locks the owned payment method. It writes the purchase and
+sold counter together and rolls back on failure. Deactivation takes the
+same payment lock. Scheduling locks the theater before checking overlaps
+with a current read, so an older snapshot cannot admit a conflicting insert.
+Search availability is advisory.
+
+```sh
+python -m pytest -q
+python -m ruff check .
+python -m ruff format --check .
+python -m pip check
+docker compose --profile test down
+```
+
+Normal shutdown preserves volumes. Tests reset only their guarded disposable
+`TEST_DB_*` schema. For a destructive demonstration reset, use the separate
+marked target in the [demo script](docs/demo-script.md); do not use
+`docker compose down -v` on a project containing development data.
+
+See [test evidence](docs/test-evidence.md) and the
+[contribution record](docs/contributions.md) for handover status.
 
 ## Continuous integration
 
@@ -30,25 +90,7 @@ CI uses disposable databases and synthetic credentials from `.env.example`;
 no GitHub secrets are required. Each run uploads pytest XML and MySQL diagnostics
 as the `test-results` artifact (retained for 14 days).
 
-To run the same checks locally, install Python 3.13 and Docker Compose, then:
-
-```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[dev]"
-python -m pip check
-python -m ruff check .
-python -m ruff format --check .
-python -m pip wheel --no-deps --wheel-dir dist .
-# First setup only; preserve an existing .env.
-test -f .env || cp .env.example .env
-docker compose --profile test up -d --wait --wait-timeout 180
-python -m pytest -ra
-docker compose --profile test down
-```
-
-Use distinct ports and a Compose project name in `.env` when sharing a machine.
-Tests reset the configured test database; use only disposable synthetic test data.
+To check packaging locally, run `python -m pip wheel --no-deps --wheel-dir dist .`.
 
 To block merges on regressions, a repository administrator must enable a branch
 ruleset for `main` requiring the **Python 3.13 / MySQL 8.4** status check after
