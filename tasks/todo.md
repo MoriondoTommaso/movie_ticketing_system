@@ -1021,7 +1021,7 @@ bounded. GREEN: 9 focused and 304 full MySQL tests; Ruff and diff checks passed.
 Re-review and CI pending.
 
 ## T27 — Assemble reproducible handover documentation
-- [ ] **TODO · M · Owner E + all contributions · Reviewer C · Depends: T24–T26 · SC11–SC13**
+- [ ] **IN REVIEW · M · Owner E + all contributions · Reviewer C · Depends: T24–T26 · SC11–SC13**
 
 **Files:** `README.md`, `docs/test-evidence.md`, `docs/contributions.md`, `docs/demo-script.md`.
 
@@ -1031,6 +1031,14 @@ Re-review and CI pending.
 - [ ] Demo script has repeatable date/fixture preparation and each student is assigned an explanation outside their primary lane.
 
 **Verification:** Run `python -m pytest -q`, plan Ruff commands and `git diff --check`; execute the documented query/demo commands, manually compare every README command with actual metadata/service names and record results. Fresh installation itself is verified in T28.
+
+**T27 evidence:** T24–T26 are merged (`ca47566`, `7df0074`, `bc0d886`).
+Documentation acceptance probe initially failed on the missing CLI handover.
+GREEN: local links, 16 focused and 304 full MySQL tests, development imports
+and CLI entry, live contention demo, Ruff, dependency check, wheel and diff.
+Implementation: `dac7b0c`. Owner-provided contribution and cross-review
+references are explicitly pending, not inferred from assignments. Fresh
+installation remains T28. Checkpoint and CI before user merge.
 
 ## C09 — Mandatory functionality complete
 - [ ] **TODO · Owner E + all · Depends: C08, T25–T27**
