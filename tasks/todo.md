@@ -954,16 +954,22 @@ tests passed. Ruff, dependency check, wheel build and whitespace passed.
 Implementation: `9b84e99`. Checkpoint and CI before user merge.
 
 ## T24 — Complete and execute the five-query submission artifact
-- [ ] **TODO · M · Owner E · Reviewer C · Depends: T11, T18, T21 · SC3, SC10**
+- [ ] **IN REVIEW · M · Owner E · Reviewer C · Depends: T11, T18, T21 · SC3, SC10**
 
 **Files:** `queries.sql`, `tests/integration/test_queries.py`, `docs/queries.md`.
 
 **Acceptance:**
-- [ ] Exactly Q1–Q5 implement search, client history, movie revenue with HAVING, theater revenue, and occupancy with screening-grain subquery/pre-aggregation; document required SQL concepts and deterministic ordering.
-- [ ] Document connector-style parameter names/order, types and execution procedure; execute the artifact's actual statements using bound values, not by unconditional shell import or unrelated copies.
-- [ ] Tests compare artifact results against application services and independent expected fixture values, including filters, nonzero threshold, zero sales, no screenings and multiple purchases per screening.
+- [x] Exactly Q1–Q5 implement search, client history, movie revenue with HAVING, theater revenue, and occupancy with screening-grain subquery/pre-aggregation; document required SQL concepts and deterministic ordering.
+- [x] Document connector-style parameter names/order, types and execution procedure; execute the artifact's actual statements using bound values, not by unconditional shell import or unrelated copies.
+- [x] Tests compare artifact results against application services and independent expected fixture values, including filters, nonzero threshold, zero sales, no screenings and multiple purchases per screening.
 
 **Verification:** `python -m pytest tests/integration/test_queries.py -q`; reviewer checks the five-query coverage matrix against SPEC §6 and assignment PDF Step 4.
+
+**T24 evidence:** T11 (`5bf23c0`), T18 (`c82cc9a`) and T21 (`2d1d201`)
+are merged. RED: artifact contained Q1/Q2 only. GREEN: 7 focused and 290
+full-suite tests on isolated MySQL; Ruff lint/format, dependency check, wheel
+build, and whitespace passed. No application code changes. Implementation:
+`748c769`. Checkpoint and CI before user merge.
 
 ## C08 — Shared-invariant/query checkpoint
 - [ ] **TODO · Owner A + all · Depends: C07, T22–T24**
