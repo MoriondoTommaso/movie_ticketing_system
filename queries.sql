@@ -38,3 +38,38 @@ JOIN languages l ON l.language_id = s.language_id
 JOIN payment_methods pm ON pm.payment_method_id = p.payment_method_id
 WHERE p.client_id = %(client_id)s
 ORDER BY p.purchased_at DESC, p.purchase_id DESC;
+
+-- Q3: captured movie revenue. Bind minimum_tickets (0 for all movies).
+SELECT m.movie_id, m.title, COALESCE(SUM(p.quantity), 0) AS tickets_sold,
+       COALESCE(SUM(p.total_amount), 0.00) AS revenue
+FROM movies m
+LEFT JOIN screenings s ON s.movie_id = m.movie_id
+LEFT JOIN purchases p ON p.screening_id = s.screening_id
+GROUP BY m.movie_id, m.title
+HAVING COALESCE(SUM(p.quantity), 0) >= %(minimum_tickets)s
+ORDER BY revenue DESC, m.movie_id ASC;
+
+-- Q4: captured theater revenue. No parameters.
+SELECT t.theater_id, COALESCE(SUM(p.quantity), 0) AS tickets_sold,
+       COALESCE(SUM(p.total_amount), 0.00) AS revenue
+FROM theaters t
+LEFT JOIN screenings s ON s.theater_id = t.theater_id
+LEFT JOIN purchases p ON p.screening_id = s.screening_id
+GROUP BY t.theater_id
+ORDER BY revenue DESC, t.theater_id ASC;
+
+-- Q5: weighted occupancy by movie. No parameters.
+SELECT m.movie_id, m.title, COALESCE(SUM(p.tickets), 0) AS tickets_sold,
+       COALESCE(SUM(t.capacity), 0) AS offered_seats,
+       ROUND(100.00 * COALESCE(SUM(p.tickets), 0) / NULLIF(SUM(t.capacity), 0), 2)
+           AS occupancy_percent
+FROM movies m
+LEFT JOIN screenings s ON s.movie_id = m.movie_id
+LEFT JOIN theaters t ON t.theater_id = s.theater_id
+LEFT JOIN (
+    SELECT screening_id, SUM(quantity) AS tickets
+    FROM purchases
+    GROUP BY screening_id
+) p ON p.screening_id = s.screening_id
+GROUP BY m.movie_id, m.title
+ORDER BY m.movie_id ASC;
