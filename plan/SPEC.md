@@ -226,7 +226,7 @@ project/
     concurrency/
   docs/
     Groups_3_5_Cinema.pdf
-    assumptions.md, er-model-source.*, test-evidence.md
+    assumptions.md, er-model-conceptual.drawio, test-evidence.md
     demo-script.md, contributions.md
 ```
 

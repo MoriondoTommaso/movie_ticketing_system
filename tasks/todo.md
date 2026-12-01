@@ -237,7 +237,7 @@ and committed-work preservation regression tests. No next task started.
 ## T04 — Deliver ER model and enforceable relational schema
 - [ ] **IN REVIEW · M · Owner Tommaso · Reviewer Eleonora · Depends: T03 · SC1, SC2**
 
-**Files:** `schema.sql`, `docs/er-model-source.drawio`, `ER_diagram.pdf`, `tests/integration/test_schema.py`.
+**Files:** `schema.sql`, `docs/er-model-conceptual.drawio`, `ER_diagram.pdf`, `tests/integration/test_schema.py`.
 
 **Acceptance:**
 - [ ] ER source/PDF captures all SPEC §5 attributes, identifiers, relationships, cardinalities and mandatory participation, including user/client distinction and movie languages/genres; all five review its correspondence to T01.
@@ -273,7 +273,8 @@ has the needed leading columns. No cross-row enforcement is claimed.
   nonpositive quantity with zero price/total (so the amount equation cannot mask
   a missing quantity CHECK), and verifies exact Decimal 12.34 * 3 = 37.02.
 - ER source: editable grouped entities and explicit routed FK edges in
-  `docs/er-model-source.drawio` (open in diagrams.net, export all pages as PDF).
+  `docs/er-model-source.drawio` (since removed; superseded by
+  `docs/er-model-conceptual.drawio`, which holds all three PDF pages).
   `ER_diagram.pdf` has two vector pages: entities/attributes, then participation,
   local constraints, indexes and service/seed enforcement. Source and PDF were
   generated from the same layout using temporary tooling; no runtime dependency

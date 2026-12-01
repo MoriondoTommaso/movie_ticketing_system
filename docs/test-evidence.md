@@ -58,8 +58,8 @@ data were untouched.
 | `git diff --check` | Passed |
 
 `git ls-files` confirmed that the repository archive includes the
-[three-page ER PDF](../ER_diagram.pdf), [conceptual](er-model-conceptual.drawio)
-and [logical diagram sources](er-model-source.drawio), `schema.sql`,
+[three-page ER PDF](../ER_diagram.pdf) and its
+[draw.io source](er-model-conceptual.drawio) (all three pages), `schema.sql`,
 `data.sql`, `queries.sql`, `src/`, `tests/`, `pyproject.toml`, `compose.yaml`,
 `.env.example`, the README, and the assumptions, fixture, query, demo and
 evidence guides. The PDF opened and the conceptual page rendered legibly.
