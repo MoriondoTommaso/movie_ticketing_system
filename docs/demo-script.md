@@ -23,7 +23,24 @@
 ### Prepare dates for a live CLI rehearsal
 
 The checked-in seed is anchored to `2026-11-23`; automated checks and the
-last-seat command deliberately keep that date. For `python -m src.main`,
+last-seat command deliberately keep that date.
+
+**Quick option:** if the seeded screenings have passed, load `schema.sql` and
+`data.sql` into an empty development schema, then run `demo_shift.sql` once
+before any CLI activity:
+
+```sh
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u"$MYSQL_USER" "$MYSQL_DATABASE"' < demo_shift.sql
+```
+
+In one transaction, it moves release dates, screening starts and purchase
+times forward by the number of days between `2026-11-23` and today. Prices
+are unchanged. Use only the `db` service. **Never run it against `test-db`
+or any `TEST_DB_*` schema**, because the tests and last-seat demo depend on
+the fixed dates. Running it twice shifts the data again, so reload into a
+fresh schema instead.
+
+**Separate-seed option:** for `python -m src.main`,
 choose an anchor `D` on or after today's date in Europe/Rome, and prepare a
 separate seed file for an empty rehearsal development schema. Apply the
 one-pass mapping in [fixtures.md](fixtures.md#loading-and-repeating-the-demo):
