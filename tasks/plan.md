@@ -6,7 +6,7 @@ The user explicitly approved `plan/SPEC.md` and `plan/ROADMAP.md` in this conver
 
 Deliver the mandatory Python CLI, MySQL database, five SQL queries, three reports, ER PDF, transaction evidence, and documentation (SC1–SC13). Optional Flask work is deferred until the mandatory delivery gate passes and the user separately authorizes it; it is not a TODO in this ledger.
 
-Approved defaults include Python 3.13, MySQL 8.4/InnoDB, scrypt password hashes, credit/debit synthetic cards with billing addresses, normalized case-insensitive email, and original language among available languages. The 14 November interview confirmed Europe/Rome; 13–19 card digits after removing spaces/hyphens, nonblank billing address, no Luhn/bank validation, expiry or CVV; and submission on 23 November 2026. Named owners are in `assignments.md`. Exact dependency versions, ER details, operation names and return shapes are frozen in T01–T06. The user requests a design interview before contract drafting. SC14 is retired and no longer gates delivery.
+Approved defaults include Python 3.13, MySQL 8.4/InnoDB, scrypt password hashes, credit/debit synthetic cards with billing addresses, normalized case-insensitive email, and original language among available languages. The 14 November interview confirmed Europe/Rome; 13–19 card digits after removing spaces/hyphens, nonblank billing address, no Luhn/bank validation, expiry or CVV; and submission on 6 December 2026. Named owners are in `assignments.md`. Exact dependency versions, ER details, operation names and return shapes are frozen in T01–T06. The user requests a design interview before contract drafting. SC14 is retired and no longer gates delivery.
 
 ## Repository evidence (Verify tier)
 
@@ -16,7 +16,7 @@ Approved defaults include Python 3.13, MySQL 8.4/InnoDB, scrypt password hashes,
 - Coverage checked `main.py`, configuration, README, both planning inputs, and root scope. The index recorded no issue for those exact paths; `.python-version` was untracked by the index and was read directly. Root exclusions were `.git`, `.venv`, and `docs`; this is best-effort coverage, not completeness proof. The excluded `docs/` directory was read directly and contains the eight-page assignment PDF, which was also read. Runtime/build state inside `.venv` was not inferred from the graph.
 - Locally verified discovery commands: `python3.13 --version` → 3.13.13; `docker compose version` → v5.5.1; `git ls-files` confirms the scaffold and planning inputs. Docker daemon health, dependency installation, tests, and MySQL service startup have not been verified.
 
-These are greenfield service seams prescribed by the approved specification, not existing service implementations. Keep the root `main.py` scaffold until an intentional compatibility decision in T08; do not silently remove it.
+These are greenfield service seams prescribed by the approved specification, not existing service implementations. The unused root `main.py` greeting scaffold has been removed; `python -m src.main` is the only entry point.
 
 ## Architecture and integration decisions
 

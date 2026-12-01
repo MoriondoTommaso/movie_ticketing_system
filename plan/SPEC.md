@@ -3,7 +3,7 @@
 **Status:** Approved scope and T01 contracts; T01/T02 merged. See `tasks/todo.md` for current implementation gates.
 **Team:** Five students; named ownership in `tasks/assignments.md`.
 **Source:** Project A — Movie Ticketing System, groups of 3–5, supplied PDF text (`docs/Groups_3_5_Cinema.pdf`).
-**Target:** 23 November 2026, confirmed on 14 November. Phases are dependency-based, not time estimates.
+**Target:** 6 December 2026 (revised from 23 November). Phases are dependency-based, not time estimates.
 
 ## 1. Objective
 
@@ -337,7 +337,7 @@ The optional web interface is not required to satisfy SC1–SC13. If undertaken,
 4. Original language is included among available languages. The 14 November design interview selected a shared `users` table and separate `client_profiles`, with exactly one client/admin role per account. Administrators use separate client credentials to buy.
 5. Cinema timezone: `Europe/Rome`, including daylight-saving changes, independent of developer machine settings.
 6. Named owners are recorded in `tasks/assignments.md`.
-7. Submission date: 23 November 2026, confirmed.
+7. Submission date: 6 December 2026, confirmed.
 8. Services use typed functions, dataclass results/principals, and named exceptions for validation, authentication, authorization, capacity and database failures; services never print or prompt.
 9. Screening times use local MySQL `DATETIME` in Europe/Rome. Convert an injectable clock explicitly to Rome for comparisons; do not inherit the host timezone.
 10. Client search defaults to screenings that have not started. Administrator creation rejects past starts. Administrator schedule, history and reports retain historical records; seed fixtures may include historical screenings. Booking remains prohibited once a screening starts.
