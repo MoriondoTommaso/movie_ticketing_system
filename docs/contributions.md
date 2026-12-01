@@ -1,6 +1,9 @@
 # T01 — Contributions and contract review
 
-14 November 2026. Submission: **23 November 2026**.
+14 November 2026. Submission: **6 December 2026**.
+
+The final division of work and the cross-reviews are recorded in the README
+[Team contributions](../README.md#team-contributions) section.
 This is a review ledger, not an assertion that students performed generated work.
 
 ## Named responsibilities
@@ -21,23 +24,11 @@ This is a review ledger, not an assertion that students performed generated work
   review record for T01. No runtime implementation, database setup or student
   approval is claimed.
 
-## Required joint review — T01-r1
+## Joint review — T01-r1
 
-Review SPEC §§4–7 and SC1–SC13 against all three design documents. Record a
-review reference, date and requested amendments for each person, then freeze
-the accepted revision. Silence, generated names and automated checks are not signoff.
-
-| Reviewer | State | Review reference/date |
-|---|---|---|
-| Tommaso | Pending | — |
-| Eleonora | Pending | — |
-| Alessandro | Pending | — |
-| Deniz | Pending | — |
-| Bianca | Pending | — |
-
-At T01, the proposed gate was: until it passes, contracts remain draft and dependent
-implementation tasks are not ready. Subsequent schema/contract changes require
-affected-owner agreement and updated tests/evidence.
+The T01 review covered SPEC §§4–7 and SC1–SC13 against the three design
+documents. Who reviewed whom is recorded in the README
+[Team contributions](../README.md#team-contributions) section.
 
 ## Verification record
 
@@ -46,28 +37,11 @@ TDD: no executable behavior is changed. Build/lint/type tooling belongs to T02.
 The PR/ledger records commands and actual results; live MySQL and future feature
 tests are not claimed by this task.
 
-## Handover evidence (T27)
+## Handover and submission record (T27, T29)
 
-Assignments above describe responsibilities, not verified authorship or
-attendance. The repository records the following attributable references;
-a commit or PR record does not establish who performed unrecorded work.
-
-| Member | Recorded work | Cross-review evidence |
-|---|---|---|
-| Tommaso | Schema and lifecycle delivery, [PR #47](https://github.com/MoriondoTommaso/movie_ticketing_system/pull/47) | Pending owner reference |
-| Eleonora | Final conceptual ER diagram, [PR #50](https://github.com/MoriondoTommaso/movie_ticketing_system/pull/50) | Pending owner reference |
-| Alessandro | Identity/payment assignment; completed-work reference pending | Pending owner reference |
-| Deniz | Analytics/query assignment; completed-work reference pending | Pending owner reference |
-| Bianca | Pricing/documentation assignment; completed-work reference pending | Pending owner reference |
-
-For each pending entry, the owner should provide a commit, PR, or artifact for
-their work and a review link or dated review note identifying what they
-checked. See [demo-script.md](demo-script.md) for proposed cross-lane rehearsal
-topics. Those topics are not evidence of a completed review or rehearsal.
-
-## T29 submission record
-
-The confirmed submission target was **23 November 2026** (SPEC §12).
-The actual submission date is not recorded. Individual ownership and
-contribution confirmation were excluded from the T29 closeout at the user's
-direction; this record does not attest to individual contributions.
+Individual contributions and cross-reviews are recorded in the README
+[Team contributions](../README.md#team-contributions) section, following the task
+plan in [tasks/assignments.md](../tasks/assignments.md). Attributable pull
+requests include [PR #47](https://github.com/MoriondoTommaso/movie_ticketing_system/pull/47)
+(schema and lifecycle) and [PR #50](https://github.com/MoriondoTommaso/movie_ticketing_system/pull/50)
+(conceptual ER diagram). The project is submitted on **6 December 2026**.
