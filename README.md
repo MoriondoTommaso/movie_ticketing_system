@@ -27,7 +27,7 @@ Because of that lock, two people can never both buy the last seat.
 | `ER_diagram.pdf` | Three pages: conceptual ER model, logical design, integrity constraints C1–C9 |
 | `schema.sql` | Creates all tables, keys, foreign keys, checks and indexes on an empty database |
 | `data.sql` | Synthetic data: movies, genres, languages, theaters, screenings, clients, cards, purchases |
-| `demo_shift.sql` | Optional: moves the sample screenings to today's date (see step 2.3) |
+| `demo_shift.sql` | Run right after `data.sql`: moves the sample screenings to the future (see step 2.3) |
 | `queries.sql` | The five required SQL queries, Q1–Q5 |
 | `src/` | The Python application (one module per responsibility, listed below) |
 | `pyproject.toml` | Python version and the two libraries we use |
@@ -95,10 +95,10 @@ Finally, open `.env` and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and
 `DB_PASSWORD` to your server, for example `127.0.0.1`, `3306`, `cinema_dev`
 and your own MySQL user and password.
 
-### 2.3 Optional: move the sample dates to today
+### 2.3 Move the sample dates to today (required)
 
 The screenings in `data.sql` have fixed dates, and the app only lets you buy
-tickets for screenings in the future. If those dates have already passed, run
+tickets for screenings in the future. Run
 `demo_shift.sql` **once, right after `data.sql`**. It moves every sample date
 forward to today and leaves prices unchanged. To run it again, reload
 `schema.sql` and `data.sql` first.
@@ -120,9 +120,7 @@ Demo accounts (synthetic, local only):
 
 ## 3. Using the app
 
-You type the number of a menu option and press Enter. Screening and purchase
-IDs depend on whether you ran `demo_shift.sql`, so always take them from what
-the app prints.
+You type the number of a menu option and press Enter.
 
 ### Login
 
